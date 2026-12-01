@@ -4,3 +4,5 @@
 /catboost_info
 __pycache__
 /mlruns
+
+/.mlflow-seminar/

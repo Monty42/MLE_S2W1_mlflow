@@ -3,6 +3,22 @@ name: S2W2_practicum
 python_env: ./python_env.yaml
 
 entry_points:
+  prepare_data:
+    parameters:
+      dataset: {type: path, default: data/Sarcasm_Headlines_Dataset_v2.json}
+    command: >-
+      python -m src.seminar_cli prepare-data --dataset {dataset}
+  baseline:
+    parameters:
+      dataset: {type: path, default: data/Sarcasm_Headlines_Dataset_v2.json}
+      vectorizer: {type: string, default: tfidf}
+      max_ngram: {type: int, default: 1}
+      regularization_c: {type: float, default: 1.0}
+      model_name: {type: string, default: sarcasm-baseline}
+    command: >-
+      python -m src.seminar_cli baseline --dataset {dataset}
+      --vectorizer {vectorizer} --max-ngram {max_ngram}
+      --regularization-c {regularization_c} --model-name {model_name}
   optuna:
     parameters:
       n_trials: {type: int, default: 1}
